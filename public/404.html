@@ -1,18 +1,21 @@
 ﻿
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Redirecting...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porażka | Redirecting...</title>
+
   <script>
+    const base = "/Porazka";
     const path = window.location.pathname;
-    const base = "/Porażka";
 
     if (path.startsWith(base + "/")) {
       const route = path.slice(base.length + 1);
 
       window.location.replace(
-        base + "/?/" + route +
+        base + "/?/" +
+        route +
         window.location.search +
         window.location.hash
       );
@@ -21,7 +24,7 @@
     }
   </script>
 </head>
-<body></body>
+<body>
+  <p>Redirecting to Porażka...</p>
+</body>
 </html>
-
-

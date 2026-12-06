@@ -11,10 +11,11 @@ import "./price-tooltip.js";
 installFormDraftPersistence();
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <BrowserRouter basename="/Porażka">
+  <BrowserRouter basename={import.meta.env.DEV ? "/" : "/Porazka"}>
     <App />
   </BrowserRouter>
 );
+
 
 
 

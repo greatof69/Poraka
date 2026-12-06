@@ -1,5 +1,6 @@
 ﻿
 import { ArrowLeft, CircuitBoard } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function NotFoundPage({ websiteName = "PreBotix" }) {
   return (
@@ -14,9 +15,9 @@ export default function NotFoundPage({ websiteName = "PreBotix" }) {
       }}
     >
       <div style={{ maxWidth: 520 }}>
-        <a
+        <Link
           className="brand"
-          href="/Porażka/"
+          to="/"
           aria-label={`${websiteName} home`}
           style={{
             display: "inline-flex",
@@ -31,7 +32,7 @@ export default function NotFoundPage({ websiteName = "PreBotix" }) {
             {websiteName}
             <small>ENGINEER YOUR IDEAS</small>
           </span>
-        </a>
+        </Link>
 
         <p
           style={{
@@ -50,9 +51,9 @@ export default function NotFoundPage({ websiteName = "PreBotix" }) {
           The page youâ€™re looking for doesnâ€™t exist or may have moved.
         </p>
 
-        <a
+        <Link
           className="button button-primary"
-          href="/Porażka/"
+          to="/"
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -62,10 +63,11 @@ export default function NotFoundPage({ websiteName = "PreBotix" }) {
         >
           <ArrowLeft size={17} />
           Back to home
-        </a>
+        </Link>
       </div>
     </main>
   );
 }
+
 
 
