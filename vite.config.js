@@ -1,10 +1,10 @@
-
+﻿
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/Porażka/',
+  base: '/PoraÅ¼ka/',
 
   plugins: [react(), tailwindcss()],
 
@@ -17,3 +17,4 @@ export default defineConfig({
     },
   },
 })
+

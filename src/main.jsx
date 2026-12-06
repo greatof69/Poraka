@@ -1,4 +1,4 @@
-import "./pbScrollVisibility.js";
+﻿import "./pbScrollVisibility.js";
 import { installFormDraftPersistence } from "./utils/formDraftPersistence.js";
 import React from "react";
 import ReactDOM from "react-dom/client";
@@ -11,8 +11,9 @@ import "./price-tooltip.js";
 installFormDraftPersistence();
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <BrowserRouter basename="/PreBotix">
+  <BrowserRouter basename="/Porażka">
     <App />
   </BrowserRouter>
 );
+
 
