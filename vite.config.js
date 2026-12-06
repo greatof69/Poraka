@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/Porażka/',
+  base: '/Porazka/',
 
   plugins: [react(), tailwindcss()],
 
@@ -17,4 +17,5 @@ export default defineConfig({
     },
   },
 })
+
 
