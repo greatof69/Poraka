@@ -266,6 +266,7 @@ function EmptyState({ children }) {
 }
 
 export default function AdminDashboard({
+  websiteName: initialWebsiteName = "PreBotix",
   lang = "en",
   setLang,
   mobileOpen = false,
@@ -325,7 +326,7 @@ export default function AdminDashboard({
   const [loadingPaymentDelivery, setLoadingPaymentDelivery] = useState(false);
   const [paymentDeliverySettingsLoaded, setPaymentDeliverySettingsLoaded] = useState(true)
   const [generalSettings, setGeneralSettings] = useState(() => readAdminSettingsCache("prebotix-admin-general-settings-v1", {
-    websiteName: "PreBotix",
+    websiteName: initialWebsiteName || "PreBotix",
     logo: "",
     favicon: "",
     siteDescription: "",
@@ -1218,12 +1219,20 @@ const deleteFilteredMessages = async () => {
         body: JSON.stringify({ general: generalSettings }),
       });
 
-      setGeneralSettings({
+      const savedGeneral = {
         websiteName: data?.settings?.general?.websiteName || generalSettings.websiteName,
         logo: data?.settings?.general?.logo || "",
         favicon: data?.settings?.general?.favicon || "",
         siteDescription: data?.settings?.general?.siteDescription || "",
-      });
+      };
+      setGeneralSettings(savedGeneral);
+      const fullSettings = data?.settings || {};
+      try {
+        const cached = JSON.parse(window.localStorage.getItem("prebotix-storefront-settings-v1") || "{}");
+        const merged = { ...cached, ...fullSettings, general: savedGeneral };
+        window.localStorage.setItem("prebotix-storefront-settings-v1", JSON.stringify(merged));
+        window.dispatchEvent(new CustomEvent("prebotix:storefront-settings-updated", { detail: { settings: merged } }));
+      } catch {}
       setMessage("General settings saved successfully.");
     } catch (err) {
       setError(err.message || "Could not save general settings.");
@@ -2081,6 +2090,7 @@ const pageTitle =
   return (
     <DashboardLayout
       role="admin"
+      websiteName={generalSettings.websiteName || initialWebsiteName || "PreBotix"}
       title={pageTitle}
       subtitle={t(
         "Manage orders and user accounts",
@@ -3913,6 +3923,7 @@ const pageTitle =
 
                       {(pathaoPanelOrderId === String(orderId) || order?.courier?.consignmentId) && (
                         <PathaoBookingPanel
+                          websiteName={generalSettings.websiteName || initialWebsiteName || "PreBotix"}
                           order={order}
                           request={request}
                           t={t}
@@ -3931,8 +3942,8 @@ const pageTitle =
 
             <p style={{ color: "#6b7280", fontSize: 12, marginTop: 16 }}>
               {t(
-                "Create a Pathao booking through the secure PreBotix backend. Pathao sandbox credentials must be configured on the backend.",
-                "à¦¨à¦¿à¦°à¦¾à¦ªà¦¦ PreBotix backend-à¦à¦° à¦®à¦¾à¦§à§à¦¯à¦®à§‡ Pathao booking à¦¤à§ˆà¦°à¦¿ à¦•à¦°à§à¦¨à¥¤ Backend-à¦ Pathao sandbox credentials configure à¦¥à¦¾à¦•à¦¤à§‡ à¦¹à¦¬à§‡à¥¤"
+                `Create a Pathao booking through the secure ${generalSettings.websiteName || initialWebsiteName || "PreBotix"} backend. Pathao sandbox credentials must be configured on the backend.`,
+                `নিরাপদ ${generalSettings.websiteName || initialWebsiteName || "PreBotix"} backend-এর মাধ্যমে Pathao booking তৈরি করুন। Backend-এ Pathao sandbox credentials configure থাকতে হবে।`
               )}
             </p>
           </section>
@@ -4047,7 +4058,7 @@ const pageTitle =
                           {application.experience}
                         </p>
 
-                        <strong style={{ fontSize: 13 }}>Why join PreBotix?</strong>
+                        <strong style={{ fontSize: 13 }}>Why join {generalSettings.websiteName || initialWebsiteName || "PreBotix"}?</strong>
                         <p style={{ whiteSpace: "pre-wrap", margin: "5px 0", fontSize: 13 }}>
                           {application.reason}
                         </p>
@@ -4534,7 +4545,7 @@ const pageTitle =
         {tab === "supply" && <SupplyDashboard request={request} lang={lang} isAdmin />}
 
         {tab === "supplyStock" && (
-          <SupplyStockDashboard request={request} lang={lang} isAdmin />
+          <SupplyStockDashboard request={request} lang={lang} isAdmin websiteName={generalSettings.websiteName || initialWebsiteName} />
         )}
 
         {tab === "history" && (

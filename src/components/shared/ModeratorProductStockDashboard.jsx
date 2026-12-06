@@ -4,7 +4,11 @@ const card = { background: "#fff", border: "1px solid #e5e7eb", borderRadius: 14
 const field = { width: "100%", minWidth: 0, boxSizing: "border-box", padding: "10px 12px", border: "1px solid #d1d5db", borderRadius: 9, background: "#fff", fontSize: 14 };
 const money = (value) => `৳${Number(value || 0).toLocaleString("en-BD")}`;
 
-export default function ModeratorProductStockDashboard({ request, lang = "en" }) {
+export default function ModeratorProductStockDashboard({
+  websiteName = "PreBotix",
+  request,
+  lang = "en",
+}) {
   const bn = lang === "bn";
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +42,7 @@ export default function ModeratorProductStockDashboard({ request, lang = "en" })
 
   return <section style={{ display: "grid", gap: 14, minWidth: 0 }}>
     <div style={{ ...card, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-      <div><h2 style={{ margin: 0, fontSize: 20 }}>{bn ? "Product Stock" : "Product Stock"}</h2><p style={{ margin: "5px 0 0", color: "#64748b", fontSize: 13 }}>{bn ? "সব PreBotix পণ্যের স্টক ও বিক্রয় মূল্য দেখুন" : "View all PreBotix products, stock quantities and selling prices."}</p></div>
+      <div><h2 style={{ margin: 0, fontSize: 20 }}>{bn ? "Product Stock" : "Product Stock"}</h2><p style={{ margin: "5px 0 0", color: "#64748b", fontSize: 13 }}>{bn ? `সব ${websiteName} পণ্যের স্টক ও বিক্রয় মূল্য দেখুন` : `View all ${websiteName} products, stock quantities and selling prices.`}</p></div>
       <span style={{ background: "#eff6ff", color: "#1d4ed8", padding: "7px 11px", borderRadius: 20, fontSize: 12, fontWeight: 700 }}>{filtered.length} {bn ? "টি পণ্য" : "Products"} · View only</span>
     </div>
     <div style={{ ...card, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(170px,1fr))", gap: 10 }}>

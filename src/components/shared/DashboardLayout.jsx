@@ -1,4 +1,4 @@
-﻿import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   ClipboardList,
@@ -67,6 +67,7 @@ function NavIcon({ id }) {
 export default function DashboardLayout({
   children,
   title = "Dashboard",
+  websiteName = "PreBotix",
   subtitle = "",
   activeTab = "dashboard",
   onTabChange = () => {},
@@ -184,7 +185,7 @@ export default function DashboardLayout({
         }`}
         style={styles.sidebar}
       >
-        <div style={styles.brand}>PreBotix</div>
+        <div style={styles.brand}>{websiteName}</div>
 
         <div style={styles.role}>
           {isModerator

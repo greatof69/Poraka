@@ -42,7 +42,7 @@ const SOCIALS = [
     },
 ];
 
-export default function FloatingContactWidget({ onOpenAI }) {
+export default function FloatingContactWidget({ onOpenAI, websiteName = "PreBotix" }) {
     const [isHovered, setIsHovered] = useState(false);
     const closeTimer = useRef(null);
 
@@ -88,7 +88,7 @@ export default function FloatingContactWidget({ onOpenAI }) {
             <button
                 type="button"
                 className="pb-float-contact__button pb-float-contact__ai"
-                aria-label="Click to ask PreBotix"
+                aria-label={`Click to ask ${websiteName}`}
                 aria-expanded={menuVisible}
                 onMouseEnter={showMenu}
                 onFocus={showMenu}
@@ -97,7 +97,7 @@ export default function FloatingContactWidget({ onOpenAI }) {
             >
                 <Bot size={30} />
                 <span className="pb-float-contact__tooltip pb-float-contact__tooltip--ai">
-                    Click to ask PreBotix
+                    Click to ask {websiteName}
                 </span>
             </button>
 
@@ -110,7 +110,7 @@ export default function FloatingContactWidget({ onOpenAI }) {
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Contact PreBotix on ${item.name}`}
+                        aria-label={`Contact ${websiteName} on ${item.name}`}
                         tabIndex={menuVisible ? 0 : -1}
                         onMouseEnter={showMenu}
                         onFocus={showMenu}

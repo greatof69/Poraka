@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import "../pb-focus.css";
@@ -10,6 +10,7 @@ import CustomProjectSection from "../components/CustomProjectSection";
 import HowItWorks from "../components/HowItWorks";
 
 export default function HomePage({
+  websiteName = "PreBotix",
   lang,
   t,
   activeSlide,
@@ -63,7 +64,7 @@ export default function HomePage({
   }, [highlightedId, visibleProducts.length]);
 
   return <>
-    <HeroSlider lang={lang} t={t} activeSlide={activeSlide} prevSlide={prevSlide} slideDir={slideDir} goToSlide={goToSlide} slideText={slideText} />
+    <HeroSlider websiteName={websiteName} lang={lang} t={t} activeSlide={activeSlide} prevSlide={prevSlide} slideDir={slideDir} goToSlide={goToSlide} slideText={slideText} />
     <TrustStrip lang={lang} />
     <section className="section products-section" id="projects">
       <div className="section-heading">

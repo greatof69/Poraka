@@ -6,6 +6,7 @@ import { formatPrice } from "../utils/formatPrice";
 import { UserRound, X, Eye, EyeOff } from "lucide-react";
 
 export default function AccountModal({
+  websiteName = "PreBotix",
   lang,
   accountMode,
   setAccountMode,
@@ -309,8 +310,8 @@ export default function AccountModal({
                         )
                       : accountMode === "register"
                         ? t(
-                            "Join the PreBotix maker community.",
-                            "আপনার PreBotix অ্যাকাউন্ট তৈরি করুন।"
+                            `Join the ${websiteName} maker community.`,
+                            `আপনার ${websiteName} অ্যাকাউন্ট তৈরি করুন।`
                           )
                         : t(
                             "Log in to your account.",

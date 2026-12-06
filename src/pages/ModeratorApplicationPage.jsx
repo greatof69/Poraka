@@ -23,7 +23,7 @@ const inputStyle = {
   background: "#fff",
 };
 
-export default function ModeratorApplicationPage({ lang = "en" }) {
+export default function ModeratorApplicationPage({ lang = "en", websiteName = "PreBotix" }) {
   const isBn = lang === "bn";
   const [enabled, setEnabled] = useState(null);
   const [checking, setChecking] = useState(true);
@@ -216,7 +216,7 @@ export default function ModeratorApplicationPage({ lang = "en" }) {
           </label>
 
           <label style={{ display: "grid", gap: 7, fontSize: 13, fontWeight: 650 }}>
-            {t("Why do you want to join PreBotix?", "আপনি কেন PreBotix-এ যোগ দিতে চান?")}
+            {t(`Why do you want to join ${websiteName}?`, `আপনি কেন ${websiteName}-এ যোগ দিতে চান?`)}
             <textarea
               required
               name="reason"

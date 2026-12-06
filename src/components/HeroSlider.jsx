@@ -1,7 +1,7 @@
 import { ArrowRight, Bot, Cpu, Wrench, ChevronRight, ChevronLeft } from "lucide-react";
 import { heroSlides } from "../data/heroSlides";
 
-export default function HeroSlider({ lang, t, activeSlide, prevSlide, slideDir, goToSlide, slideText }) {
+export default function HeroSlider({ websiteName = "PreBotix", lang, t, activeSlide, prevSlide, slideDir, goToSlide, slideText }) {
   return (
 <section className="hero" id="home"><div className="hero-grid"></div><div className="hero-copy-stage">{[prevSlide, activeSlide].filter(i => i !== null).map(i => <div key={i} className={`hero-content ${i === activeSlide ? "is-active" + (slideDir === 1 ? " enter-fwd" : slideDir === -1 ? " enter-back" : "") : "is-prev " + (slideDir === 1 ? "exit-fwd" : "exit-back")}`} aria-hidden={i !== activeSlide}><div className="eyebrow"><span className="live-dot"></span>{slideText(i).badge}</div><h1>{slideText(i).headlineA}<br /><span>{slideText(i).headlineB}</span></h1><p className="hero-copy">{slideText(i).subtitle}</p><div className="hero-actions"><a className="button button-primary" href="#projects">{t.explore}<ArrowRight size={17} /></a><a className="button button-outline" href="#custom"><Wrench size={17} />{t.custom}</a></div><div className="hero-proof"><div className="avatar-stack"><span>P</span><span>B</span><span>+</span></div><p><strong>{t.builtFor}</strong><br /><small>{t.builtForSub}</small></p></div></div>)}</div>
           <div className="hero-visual">
@@ -14,7 +14,7 @@ export default function HeroSlider({ lang, t, activeSlide, prevSlide, slideDir, 
                 <img
                   key={slide.image}
                   src={slideText(index).image || slide.image}
-                  alt={lang === "bn" ? `PreBotix রোবোটিক্স ও ইলেকট্রনিক্স ব্যানার ${index + 1}` : slide.alt}
+                  alt={lang === "bn" ? `${websiteName} রোবোটিক্স ও ইলেকট্রনিক্স ব্যানার ${index + 1}` : slide.alt}
                   className={
                     activeSlide === index
                       ? `hero-slide-image is-active${slideDir === 1 ? " enter-fwd" : slideDir === -1 ? " enter-back" : ""}`

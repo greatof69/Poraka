@@ -1,7 +1,7 @@
 
 import { ArrowLeft, CircuitBoard } from "lucide-react";
 
-export default function NotFoundPage() {
+export default function NotFoundPage({ websiteName = "PreBotix" }) {
   return (
     <main
       className="not-found-page"
@@ -17,7 +17,7 @@ export default function NotFoundPage() {
         <a
           className="brand"
           href="/PreBotix/"
-          aria-label="PreBotix home"
+          aria-label={`${websiteName} home`}
           style={{
             display: "inline-flex",
             marginBottom: 28,
@@ -28,7 +28,7 @@ export default function NotFoundPage() {
           </span>
 
           <span>
-            PRE<span className="brand-accent">BOTIX</span>
+            {websiteName}
             <small>ENGINEER YOUR IDEAS</small>
           </span>
         </a>

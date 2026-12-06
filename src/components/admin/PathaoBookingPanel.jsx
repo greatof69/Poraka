@@ -61,6 +61,7 @@ function money(value) {
 }
 
 export default function PathaoBookingPanel({
+  websiteName = "PreBotix",
   order,
   request,
   onBooked,
@@ -496,7 +497,7 @@ export default function PathaoBookingPanel({
           }}
         >
           {bookingStatus === "unknown"
-            ? "The booking request may have reached Pathao, but PreBotix could not confirm its result. Check the Pathao Merchant Portal using the merchant order ID before taking further action. Automatic retry is disabled."
+            ? `The booking request may have reached Pathao, but ${websiteName} could not confirm its result. Check the Pathao Merchant Portal using the merchant order ID before taking further action. Automatic retry is disabled.`
             : "A Pathao booking request is already in progress. Do not submit another request."}
 
           {courier.lastError && (
@@ -515,7 +516,7 @@ export default function PathaoBookingPanel({
               lineHeight: 1.5,
             }}
           >
-            Select the customer's actual Pathao destination. Pathao IDs are separate from PreBotix checkout delivery zones.
+            {`Select the customer's actual Pathao destination. Pathao IDs are separate from ${websiteName} checkout delivery zones.`}
           </p>
 
           <div

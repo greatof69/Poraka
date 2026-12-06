@@ -31,6 +31,7 @@ const API = (
 
 export default function ProductDetails({
   product,
+  websiteName = "PreBotix",
   products: liveProducts = defaultProducts,
   lang = "en",
   t = {},
@@ -275,7 +276,7 @@ export default function ProductDetails({
     const value = String(image || "").trim();
 
     if (!value) {
-      return `https://placehold.co/${width}x700?text=PreBotix`;
+      return `https://placehold.co/${width}x700?text=${encodeURIComponent(websiteName)}`;
     }
 
     if (/^(https?:|data:|blob:)/i.test(value)) {
@@ -540,7 +541,7 @@ export default function ProductDetails({
               onError={(event) => {
                 event.currentTarget.onerror = null;
                 event.currentTarget.src =
-                  "https://placehold.co/900x700?text=PreBotix";
+                  `https://placehold.co/900x700?text=${encodeURIComponent(websiteName)}`;
               }}
             />
 
@@ -799,6 +800,7 @@ export default function ProductDetails({
           {stock <= 0 && !adminView && (
             <NotifyMeButton
               product={product}
+              websiteName={websiteName}
               lang={lang}
               user={user}
             />

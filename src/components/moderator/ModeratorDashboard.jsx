@@ -270,6 +270,7 @@ function getCourierBookingText(order) {
 // -------------------- Component --------------------
 
 export default function ModeratorDashboard({
+  websiteName = "PreBotix",
   lang = "en",
   setLang,
   mobileOpen = false,
@@ -1379,6 +1380,7 @@ export default function ModeratorDashboard({
   return (
     <DashboardLayout
       role="moderator"
+      websiteName={websiteName}
       title={title}
       subtitle={t(
         "Manage your assigned work",
@@ -2163,11 +2165,11 @@ export default function ModeratorDashboard({
         {tab === "supply" && <SupplyDashboard request={request} lang={lang} />}
 
         {tab === "supplyStock" && (
-          <SupplyStockDashboard request={request} lang={lang} />
+          <SupplyStockDashboard request={request} lang={lang} websiteName={websiteName} />
         )}
 
         {tab === "productStock" && (
-          <ModeratorProductStockDashboard request={request} lang={lang} />
+          <ModeratorProductStockDashboard request={request} lang={lang} websiteName={websiteName} />
         )}
 
         {tab === "messages" && (

@@ -23,7 +23,7 @@ const API = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).replace(/\/+$/, "");
 
-export default function ContactPage({ onBack }) {
+export default function ContactPage({ onBack, websiteName = "PreBotix" }) {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -113,7 +113,7 @@ export default function ContactPage({ onBack }) {
           </div>
 
           <h1>
-            Contact <span>PreBotix</span>
+            Contact <span>{websiteName}</span>
           </h1>
 
           <p>
@@ -131,7 +131,7 @@ export default function ContactPage({ onBack }) {
 
           <div className="pb-contact-chip">
             <Cpu size={64} strokeWidth={1.3} />
-            <span>PREBOTIX</span>
+            <span>{websiteName.toUpperCase()}</span>
           </div>
         </div>
       </section>

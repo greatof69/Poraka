@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const panel = {
   background: "#fff",
@@ -39,6 +39,7 @@ export default function SupplyStockDashboard({
   request,
   lang = "en",
   isAdmin = false,
+  websiteName = "PreBotix",
 }) {
   const bn = lang === "bn";
   const [products, setProducts] = useState([]);
@@ -205,8 +206,8 @@ export default function SupplyStockDashboard({
             </h2>
             <p style={{ ...muted, margin: "5px 0 0" }}>
               {t(
-                "MoveDrop-sourced products, separate from PreBotix Product Stock.",
-                "PreBotix Product Stock থেকে আলাদা MoveDrop পণ্য।"
+                `MoveDrop-sourced products, separate from ${websiteName} Product Stock.`,
+                `${websiteName} Product Stock থেকে আলাদা MoveDrop পণ্য।`
               )}
             </p>
           </div>
@@ -460,7 +461,7 @@ export default function SupplyStockDashboard({
               </>
             )}
             <label style={{ display: "grid", gap: 5, fontSize: 13 }}>
-              PreBotix Selling Price
+              {websiteName} Selling Price
               <input style={input} type="number" min="0" step="0.01" required
                 value={editor.sellingPrice}
                 onChange={(event) => field("sellingPrice", event.target.value)} />

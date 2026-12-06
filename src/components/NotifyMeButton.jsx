@@ -8,6 +8,7 @@ const API = (
 
 export default function NotifyMeButton({
   product,
+  websiteName = "PreBotix",
   lang = "en",
   user = null,
   compact = false,
@@ -89,7 +90,7 @@ export default function NotifyMeButton({
         error.message === "Failed to fetch"
           ? isBn
             ? "সার্ভারের সাথে সংযোগ করা যাচ্ছে না।"
-            : "Cannot connect to PreBotix server."
+            : `Cannot connect to ${websiteName} server.`
           : error.message
       );
     } finally {

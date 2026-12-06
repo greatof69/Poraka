@@ -75,6 +75,7 @@ function formatPrice(price, lang) {
 }
 
 export default function AIChat({
+  websiteName = "PreBotix",
   isOpen,
   onClose,
   products = [],
@@ -440,7 +441,7 @@ export default function AIChat({
 
       setError(
         err.message === "Failed to fetch"
-          ? "Cannot connect to PreBotix server. Check that the backend is running."
+          ? `Cannot connect to ${websiteName} server. Check that the backend is running.`
           : err.message
       );
     } finally {
@@ -574,11 +575,11 @@ export default function AIChat({
         role: "assistant",
         text: recommendations.length
           ? lang === "bn"
-            ? "হ্যাঁ, এই পণ্যটি PreBotix-এ আছে। নিচে মিল পাওয়া পণ্য দেওয়া হলো।"
-            : "Yes, this product is available at PreBotix. Here are the matching products."
+            ? `হ্যাঁ, এই পণ্যটি ${websiteName}-এ আছে। নিচে মিল পাওয়া পণ্য দেওয়া হলো।`
+            : `Yes, this product is available at ${websiteName}. Here are the matching products.`
           : lang === "bn"
-            ? "দুঃখিত, এই পণ্যটি এখন PreBotix-এর ক্যাটালগে পাওয়া যায়নি। অন্য ছবি দিয়ে চেষ্টা করুন বা পণ্যের নাম লিখে জিজ্ঞেস করুন।"
-            : "Sorry, this product is not available in the PreBotix catalog right now. Try another image or ask me by product name.",
+            ? `দুঃখিত, এই পণ্যটি এখন ${websiteName}-এর ক্যাটালগে পাওয়া যায়নি। অন্য ছবি দিয়ে চেষ্টা করুন বা পণ্যের নাম লিখে জিজ্ঞেস করুন।`
+            : `Sorry, this product is not available in the ${websiteName} catalog right now. Try another image or ask me by product name.`,
         products: recommendations,
       };
 
@@ -592,7 +593,7 @@ export default function AIChat({
 
       setError(
         err.message === "Failed to fetch"
-          ? "Cannot connect to PreBotix server."
+          ? `Cannot connect to ${websiteName} server.`
           : err.message
       );
     } finally {
@@ -677,13 +678,13 @@ export default function AIChat({
       <section
         onMouseDown={(event) => event.stopPropagation()}
         role="dialog"
-        aria-label="PreBotix AI chat"
+        aria-label={`${websiteName} AI chat`}
         aria-modal="false"
         style={styles.panel}
       >
         <header style={styles.header}>
           <div>
-            <strong style={styles.brand}>PreBotix AI</strong>
+            <strong style={styles.brand}>{websiteName} AI</strong>
 
             <div style={styles.subtitle}>
               {lang === "bn"
@@ -737,7 +738,7 @@ export default function AIChat({
                   />
                 )}
 
-                {message.text}
+                {String(message.text || "").replaceAll("PreBotix", websiteName)}
               </div>
 
               {message.role === "assistant" &&
@@ -824,7 +825,7 @@ export default function AIChat({
                               <span style={styles.category}>
                                 {product?.category ||
                                   recommendation.category ||
-                                  "PreBotix"}
+                                  websiteName}
                               </span>
 
                               <strong style={styles.productTitle}>
@@ -899,8 +900,8 @@ export default function AIChat({
             <div style={styles.typing}>
               <span style={styles.statusDot} />
               {lang === "bn"
-                ? "PreBotix AI উত্তর তৈরি করছে..."
-                : "PreBotix AI is thinking..."}
+                ? `${websiteName} AI উত্তর তৈরি করছে...`
+                : `${websiteName} AI is thinking...`}
             </div>
           )}
 

@@ -1,4 +1,4 @@
-﻿import React, {
+import React, {
   useCallback,
   useEffect,
   useMemo,
@@ -236,6 +236,26 @@ export default function App() {
       .catch(() => {});
     return () => {
       active = false;
+    };
+  }, []);
+
+  // Keep branding in sync immediately after Admin saves General Settings.
+  useEffect(() => {
+    const applySettings = (settings) => {
+      if (settings && typeof settings === "object") {
+        setStorefrontSettings(settings);
+      }
+    };
+    const handleBrandingUpdate = (event) => applySettings(event.detail?.settings);
+    const handleStorage = (event) => {
+      if (event.key !== "prebotix-storefront-settings-v1" || !event.newValue) return;
+      try { applySettings(JSON.parse(event.newValue)); } catch {}
+    };
+    window.addEventListener("prebotix:storefront-settings-updated", handleBrandingUpdate);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener("prebotix:storefront-settings-updated", handleBrandingUpdate);
+      window.removeEventListener("storage", handleStorage);
     };
   }, []);
 
@@ -860,7 +880,13 @@ const handleProductImageSettled = useCallback((productId) => {
   }, []);
 
 
-  const t = copy[lang];
+  const websiteName = storefrontSettings?.general?.websiteName?.trim() || "PreBotix";
+  const t = {
+    ...copy[lang],
+    thankYou: lang === "bn"
+      ? `${websiteName} ব্যবহার করার জন্য ধন্যবাদ।`
+      : `Thanks for trying ${websiteName}.`,
+  };
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -2454,13 +2480,14 @@ const handleProductImageSettled = useCallback((productId) => {
     ].includes(routePath) || /^\/products\/[^/]+$/.test(routePath);
 
   if (routePath === "/admin" || routePath.startsWith("/admin/")) {
-    if (routePath !== "/admin") return <NotFoundPage />;
+    if (routePath !== "/admin") return <NotFoundPage websiteName={websiteName} />;
 
     return (
       <Suspense fallback={<div className="pb-route-loading" role="status">Loading dashboardÃ¢â‚¬Â¦</div>}>
         <>
           <RoleGuard allowedRoles={["admin"]}>
             <AdminDashboard
+              websiteName={storefrontSettings?.general?.websiteName?.trim() || "PreBotix"}
               lang={lang}
               setLang={setLang}
               mobileOpen={mobileOpen}
@@ -2469,10 +2496,12 @@ const handleProductImageSettled = useCallback((productId) => {
           </RoleGuard>
 
           <FloatingContactWidget
+            websiteName={websiteName}
             onOpenAI={() => setIsAIChatOpen(true)}
           />
 
           <AIChat
+            websiteName={websiteName}
             isOpen={isAIChatOpen}
             onClose={() => setIsAIChatOpen(false)}
             products={catalogProducts}
@@ -2486,13 +2515,14 @@ const handleProductImageSettled = useCallback((productId) => {
   }
 
   if (routePath === "/moderator" || routePath.startsWith("/moderator/")) {
-    if (routePath !== "/moderator") return <NotFoundPage />;
+    if (routePath !== "/moderator") return <NotFoundPage websiteName={websiteName} />;
 
     return (
       <Suspense fallback={<div className="pb-route-loading" role="status">Loading dashboardÃ¢â‚¬Â¦</div>}>
         <>
           <RoleGuard allowedRoles={["moderator"]}>
             <ModeratorDashboard
+              websiteName={websiteName}
               lang={lang}
               setLang={setLang}
               mobileOpen={mobileOpen}
@@ -2501,10 +2531,12 @@ const handleProductImageSettled = useCallback((productId) => {
           </RoleGuard>
 
           <FloatingContactWidget
+            websiteName={websiteName}
             onOpenAI={() => setIsAIChatOpen(true)}
           />
 
           <AIChat
+            websiteName={websiteName}
             isOpen={isAIChatOpen}
             onClose={() => setIsAIChatOpen(false)}
             products={catalogProducts}
@@ -2518,7 +2550,7 @@ const handleProductImageSettled = useCallback((productId) => {
   }
 
   if (!isKnownStoreRoute) {
-    return <NotFoundPage />;
+    return <NotFoundPage websiteName={websiteName} />;
   }
 
   return (
@@ -2628,9 +2660,10 @@ const handleProductImageSettled = useCallback((productId) => {
       <main className={showCatalogPage ? "catalog-route-main" : ""}>
         <Suspense fallback={<div className="pb-route-loading" role="status">Loading pageÃ¢â‚¬Â¦</div>}>
         {routePath === "/apply-moderator" ? (
-          <ModeratorApplicationPage lang={lang} />
+          <ModeratorApplicationPage lang={lang} websiteName={websiteName} />
         ) : routePath === "/contact" ? (
           <ContactPage
+            websiteName={websiteName}
             onBack={() => {
               navigate("/");
               setShowCatalogPage(false);
@@ -2647,6 +2680,7 @@ const handleProductImageSettled = useCallback((productId) => {
             products={catalogProducts}
             user={accountUser}
             storefrontSettings={storefrontSettings}
+            websiteName={websiteName}
             isAdmin={isAdminUser}
             isModerator={isModeratorUser}
             onSelect={openProduct}
@@ -2727,6 +2761,7 @@ const handleProductImageSettled = useCallback((productId) => {
           />
         ) : (
           <HomePage
+            websiteName={websiteName}
             lang={lang}
             t={t}
             activeSlide={activeSlide}
@@ -2761,11 +2796,12 @@ const handleProductImageSettled = useCallback((productId) => {
         </Suspense>
       </main>
 
-      <Footer t={t} />
+      <Footer t={t} websiteName={websiteName} storefrontSettings={storefrontSettings} />
 
       <Suspense fallback={null}>
         {accountOpen && (
           <AccountModal
+            websiteName={websiteName}
             lang={lang}
             accountMode={accountMode}
             setAccountMode={setAccountMode}
@@ -2856,6 +2892,7 @@ const handleProductImageSettled = useCallback((productId) => {
 
         {order && (
           <OrderSuccess
+            websiteName={websiteName}
             order={order}
             lang={lang}
             t={t}
@@ -2870,12 +2907,14 @@ const handleProductImageSettled = useCallback((productId) => {
 
       {/* Floating AI robot + social contact buttons */}
       <FloatingContactWidget
+        websiteName={websiteName}
         onOpenAI={() => setIsAIChatOpen(true)}
       />
 
       {/* AI Chat Panel */}
       <Suspense fallback={null}>
         <AIChat
+          websiteName={websiteName}
           isOpen={isAIChatOpen}
           onClose={() => setIsAIChatOpen(false)}
           products={catalogProducts}
