@@ -872,10 +872,12 @@ const deleteAllHistory = async () => {
 
 
   const toggleProductVisibility = useCallback(async (product) => {
-    const productId = String(product.id);
+    // MongoDB _id never changes when a product is hidden or unhidden.
+    const productId = String(product._id || product.id);
+    const rowKey = String(product._id || product.id);
     const newActive = product.active === false;
 
-    setVisibilitySavingId(productId);
+    setVisibilitySavingId(rowKey);
     setError("");
     setMessage("");
 
@@ -889,7 +891,7 @@ const deleteAllHistory = async () => {
 
       setStockProducts((previous) =>
         previous.map((item) =>
-          String(item.id) === productId
+          String(item._id || item.id) === rowKey
             ? { ...item, ...(updatedProduct || {}), active: newActive }
             : item
         )
@@ -1929,18 +1931,11 @@ const deleteOrder = async (order) => {
     )
   ).length;
 
-  const courierOrders = orders.filter((order) => {
-    const items = Array.isArray(order?.items) ? order.items : [];
-    const hasSupplyItems = items.some((item) => item?.source === "supply");
-    const hasOnlyPreBotixProducts = items.length > 0 && !hasSupplyItems;
-
-    return (
-      hasOnlyPreBotixProducts &&
-      ["confirmed", "processing", "shipped", "delivered"].includes(
-        getOrderStatus(order)
-      )
-    );
-  });
+  const courierOrders = orders.filter((order) =>
+    ["confirmed", "processing", "shipped", "delivered"].includes(
+      getOrderStatus(order)
+    )
+  );
 
   const visibleOrderHistory = orderHistory.filter((item) => {
     const query = historySearch.trim().toLowerCase();
@@ -2669,11 +2664,11 @@ const pageTitle =
                             <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
                               <button
                                 type="button"
-                                disabled={visibilitySavingId === String(product.id)}
+                                disabled={visibilitySavingId === String(product._id || product.id)}
                                 onClick={() => toggleProductVisibility(product)}
                                 style={product.active === false ? primaryButtonStyle : dangerButtonStyle}
                               >
-                                {visibilitySavingId === String(product.id)
+                                {visibilitySavingId === String(product._id || product.id)
                                   ? t("Saving...", "সেভ হচ্ছে...")
                                   : product.active === false
                                     ? t("Unhide", "আবার দেখান")
