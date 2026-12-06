@@ -1,4 +1,4 @@
-
+﻿
 import { ArrowLeft, CircuitBoard } from "lucide-react";
 
 export default function NotFoundPage({ websiteName = "PreBotix" }) {
@@ -16,7 +16,7 @@ export default function NotFoundPage({ websiteName = "PreBotix" }) {
       <div style={{ maxWidth: 520 }}>
         <a
           className="brand"
-          href="/PreBotix/"
+          href="/Porażka/"
           aria-label={`${websiteName} home`}
           style={{
             display: "inline-flex",
@@ -47,12 +47,12 @@ export default function NotFoundPage({ websiteName = "PreBotix" }) {
         <h1>Page not found</h1>
 
         <p>
-          The page you’re looking for doesn’t exist or may have moved.
+          The page youâ€™re looking for doesnâ€™t exist or may have moved.
         </p>
 
         <a
           className="button button-primary"
-          href="/PreBotix/"
+          href="/Porażka/"
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -67,3 +67,4 @@ export default function NotFoundPage({ websiteName = "PreBotix" }) {
     </main>
   );
 }
+
