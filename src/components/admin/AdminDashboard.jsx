@@ -1929,11 +1929,18 @@ const deleteOrder = async (order) => {
     )
   ).length;
 
-  const courierOrders = orders.filter((order) =>
-    ["confirmed", "processing", "shipped", "delivered"].includes(
-      getOrderStatus(order)
-    )
-  );
+  const courierOrders = orders.filter((order) => {
+    const items = Array.isArray(order?.items) ? order.items : [];
+    const hasSupplyItems = items.some((item) => item?.source === "supply");
+    const hasOnlyPreBotixProducts = items.length > 0 && !hasSupplyItems;
+
+    return (
+      hasOnlyPreBotixProducts &&
+      ["confirmed", "processing", "shipped", "delivered"].includes(
+        getOrderStatus(order)
+      )
+    );
+  });
 
   const visibleOrderHistory = orderHistory.filter((item) => {
     const query = historySearch.trim().toLowerCase();

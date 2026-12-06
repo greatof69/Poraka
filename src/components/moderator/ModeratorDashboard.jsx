@@ -1309,10 +1309,16 @@ export default function ModeratorDashboard({
           (order) => statusOf(order) === orderFilter
         );
 
-  const courierOrders = orders.filter((order) =>
-    String(order?.courier?.provider || "").toLowerCase() === "pathao" &&
-    Boolean(String(order?.courier?.consignmentId || "").trim())
-  );
+  const courierOrders = orders.filter((order) => {
+    const items = Array.isArray(order?.items) ? order.items : [];
+    const hasSupplyItems = items.some((item) => item?.source === "supply");
+
+    return (
+      !hasSupplyItems &&
+      String(order?.courier?.provider || "").toLowerCase() === "pathao" &&
+      Boolean(String(order?.courier?.consignmentId || "").trim())
+    );
+  });
 
   const visibleOrderHistory = orderHistory.filter((item) => {
     const query = historySearch.trim().toLowerCase();
