@@ -1224,7 +1224,7 @@ const handleProductImageSettled = useCallback((productId) => {
     if (isAdminUser || isModeratorUser) {
       showNotice(
         lang === "bn"
-          ? "Ã Â¦ÂÃ Â¦â€¡ Ã Â¦â€¦Ã Â§ÂÃ Â¦Â¯Ã Â¦Â¾Ã Â¦â€¢Ã Â¦Â¾Ã Â¦â€°Ã Â¦Â¨Ã Â§ÂÃ Â¦Å¸Ã Â§â€¡ Ã Â¦â€°Ã Â¦â€¡Ã Â¦Â¶Ã Â¦Â²Ã Â¦Â¿Ã Â¦Â¸Ã Â§ÂÃ Â¦Å¸ Ã Â¦Â¬Ã Â§ÂÃ Â¦Â¯Ã Â¦Â¬Ã Â¦Â¹Ã Â¦Â¾Ã Â¦Â° Ã Â¦â€¢Ã Â¦Â°Ã Â¦Â¾ Ã Â¦Â¯Ã Â¦Â¾Ã Â¦Â¬Ã Â§â€¡ Ã Â¦Â¨Ã Â¦Â¾Ã Â¥Â¤"
+          ? "এই অ্যাকাউন্টে উইশলিস্ট ব্যবহার করা যাবে না।"
           : "Wishlist is not available for this account."
       );
       return;
@@ -1234,7 +1234,7 @@ const handleProductImageSettled = useCallback((productId) => {
 
     if (!accountUser || !token) {
       showNotice(
-        lang === "bn" ? "Ã Â¦â€ Ã Â¦â€”Ã Â§â€¡ Ã Â¦Â²Ã Â¦â€”Ã Â¦â€¡Ã Â¦Â¨ Ã Â¦â€¢Ã Â¦Â°Ã Â§ÂÃ Â¦Â¨!" : "Please login first!"
+        lang === "bn" ? "আগে লগইন করুন!" : "Please login first!"
       );
       setAccountMode("login");
       setAccountOpen(true);
@@ -1258,7 +1258,7 @@ const handleProductImageSettled = useCallback((productId) => {
     if (isAdminUser || isModeratorUser) {
       showNotice(
         lang === "bn"
-          ? "Ã Â¦ÂÃ Â¦â€¡ Ã Â¦â€¦Ã Â§ÂÃ Â¦Â¯Ã Â¦Â¾Ã Â¦â€¢Ã Â¦Â¾Ã Â¦â€°Ã Â¦Â¨Ã Â§ÂÃ Â¦Å¸Ã Â§â€¡ Ã Â¦â€°Ã Â¦â€¡Ã Â¦Â¶Ã Â¦Â²Ã Â¦Â¿Ã Â¦Â¸Ã Â§ÂÃ Â¦Å¸ Ã Â¦Â¬Ã Â§ÂÃ Â¦Â¯Ã Â¦Â¬Ã Â¦Â¹Ã Â¦Â¾Ã Â¦Â° Ã Â¦â€¢Ã Â¦Â°Ã Â¦Â¾ Ã Â¦Â¯Ã Â¦Â¾Ã Â¦Â¬Ã Â§â€¡ Ã Â¦Â¨Ã Â¦Â¾Ã Â¥Â¤"
+          ? "এই অ্যাকাউন্টে উইশলিস্ট ব্যবহার করা যাবে না।"
           : "Wishlist is not available for this account."
       );
       return;
@@ -1287,7 +1287,7 @@ const handleProductImageSettled = useCallback((productId) => {
     if (isAdminUser || isModeratorUser) {
       showNotice(
         lang === "bn"
-          ? "Ã Â¦ÂÃ Â¦â€¡ Ã Â¦â€¦Ã Â§ÂÃ Â¦Â¯Ã Â¦Â¾Ã Â¦â€¢Ã Â¦Â¾Ã Â¦â€°Ã Â¦Â¨Ã Â§ÂÃ Â¦Å¸Ã Â§â€¡ Ã Â¦â€¢Ã Â¦Â¾Ã Â¦Â°Ã Â§ÂÃ Â¦Å¸ Ã Â¦Â¬Ã Â§ÂÃ Â¦Â¯Ã Â¦Â¬Ã Â¦Â¹Ã Â¦Â¾Ã Â¦Â° Ã Â¦â€¢Ã Â¦Â°Ã Â¦Â¾ Ã Â¦Â¯Ã Â¦Â¾Ã Â¦Â¬Ã Â§â€¡ Ã Â¦Â¨Ã Â¦Â¾Ã Â¥Â¤"
+          ? "এই অ্যাকাউন্টে কার্ট ব্যবহার করা যাবে না।"
           : "Cart is not available for this account."
       );
       return;
@@ -1321,7 +1321,7 @@ const handleProductImageSettled = useCallback((productId) => {
     if (optionsEnabled && !latestOption) {
       showNotice(
         lang === "bn"
-          ? "Ã Â¦â€¢Ã Â¦Â¾Ã Â¦Â°Ã Â§ÂÃ Â¦Å¸Ã Â§â€¡ Ã Â¦Â¯Ã Â§â€¹Ã Â¦â€” Ã Â¦â€¢Ã Â¦Â°Ã Â¦Â¾Ã Â¦Â° Ã Â¦â€ Ã Â¦â€”Ã Â§â€¡ Ã Â¦ÂÃ Â¦â€¢Ã Â¦Å¸Ã Â¦Â¿ Ã Â¦Â¸Ã Â¦Â Ã Â¦Â¿Ã Â¦â€¢ Price Option Ã Â¦Â¨Ã Â¦Â¿Ã Â¦Â°Ã Â§ÂÃ Â¦Â¬Ã Â¦Â¾Ã Â¦Å¡Ã Â¦Â¨ Ã Â¦â€¢Ã Â¦Â°Ã Â§ÂÃ Â¦Â¨Ã Â¥Â¤"
+          ? "কার্টে যোগ করার আগে একটি সঠিক Price Option নির্বাচন করুন।"
           : "Please select a valid price option."
       );
       return;
@@ -1339,7 +1339,7 @@ const handleProductImageSettled = useCallback((productId) => {
     if (!Number.isFinite(selectedPrice) || selectedPrice < 0) {
       showNotice(
         lang === "bn"
-          ? "Ã Â¦ÂªÃ Â¦Â£Ã Â§ÂÃ Â¦Â¯Ã Â§â€¡Ã Â¦Â° Ã Â¦Â¦Ã Â¦Â¾Ã Â¦Â® Ã Â¦Â¸Ã Â¦Â Ã Â¦Â¿Ã Â¦â€¢ Ã Â¦Â¨Ã Â¦Â¯Ã Â¦Â¼Ã Â¥Â¤"
+          ? "পণ্যের দাম সঠিক নয়।"
           : "The product price is invalid."
       );
       return;
@@ -1446,11 +1446,11 @@ const handleProductImageSettled = useCallback((productId) => {
 
     showNotice(
       addQty < requestedQty
-        ? `${name} Ã¢â‚¬â€ ${lang === "bn"
-          ? `Ã Â¦Â®Ã Â¦Â¾Ã Â¦Â¤Ã Â§ÂÃ Â¦Â° ${addQty}Ã Â¦Å¸Ã Â¦Â¿ Ã Â¦Â¯Ã Â§â€¹Ã Â¦â€” Ã Â¦â€¢Ã Â¦Â°Ã Â¦Â¾ Ã Â¦Â¹Ã Â¦Â¯Ã Â¦Â¼Ã Â§â€¡Ã Â¦â€ºÃ Â§â€¡; Ã Â¦Â¸Ã Â¦Â°Ã Â§ÂÃ Â¦Â¬Ã Â§â€¹Ã Â¦Å¡Ã Â§ÂÃ Â¦Å¡ Ã Â¦Â¸Ã Â§ÂÃ Â¦Å¸Ã Â¦â€¢Ã Â§â€¡Ã Â¦Â° Ã Â¦Â¸Ã Â§â‚¬Ã Â¦Â®Ã Â¦Â¾Ã Â¦Â¯Ã Â¦Â¼ Ã Â¦ÂªÃ Â§Å’Ã Â¦ÂÃ Â¦â€ºÃ Â§â€¡Ã Â¦â€ºÃ Â§â€¡Ã Â¥Â¤`
+        ? `${name} — ${lang === "bn"
+          ? `মাত্র ${addQty}টি যোগ করা হয়েছে; সর্বোচ্চ স্টকের সীমায় পৌঁছেছে।`
           : `only ${addQty} added; maximum stock reached.`
         }`
-        : `${name} Ã¢â‚¬â€ ${t.added}`
+        : `${name} — ${t.added}`
     );
   };
 
@@ -1635,7 +1635,7 @@ const handleProductImageSettled = useCallback((productId) => {
     if (!accessToken) {
       throw new Error(
         lang === "bn"
-          ? "Ã Â¦â€¦Ã Â¦Â°Ã Â§ÂÃ Â¦Â¡Ã Â¦Â¾Ã Â¦Â° Ã Â¦â€¢Ã Â¦Â°Ã Â¦Â¤Ã Â§â€¡ Ã Â¦ÂªÃ Â§ÂÃ Â¦Â°Ã Â¦Â¥Ã Â¦Â®Ã Â§â€¡ Ã Â¦Â²Ã Â¦â€”Ã Â¦â€¡Ã Â¦Â¨ Ã Â¦â€¢Ã Â¦Â°Ã Â§ÂÃ Â¦Â¨Ã Â¥Â¤"
+          ? "অর্ডার করতে প্রথমে লগইন করুন।"
           : "Please log in before placing your order."
       );
     }
@@ -1676,7 +1676,7 @@ const handleProductImageSettled = useCallback((productId) => {
       throw new Error(
         result.message ||
           (lang === "bn"
-            ? `Ã Â¦â€¦Ã Â¦Â°Ã Â§ÂÃ Â¦Â¡Ã Â¦Â¾Ã Â¦Â° Ã Â¦â€¢Ã Â¦Â°Ã Â¦Â¾ Ã Â¦Â¯Ã Â¦Â¾Ã Â¦Â¯Ã Â¦Â¼Ã Â¦Â¨Ã Â¦Â¿Ã Â¥Â¤ Error: ${response.status}`
+            ? `অর্ডার করা যায়নি। Error: ${response.status}`
             : `Could not place order. Error: ${response.status}`)
       );
     }
@@ -1686,7 +1686,7 @@ const handleProductImageSettled = useCallback((productId) => {
     if (!savedOrder?.orderNumber || !Array.isArray(savedOrder.items)) {
       throw new Error(
         lang === "bn"
-          ? "Ã Â¦Â¸Ã Â¦Â¾Ã Â¦Â°Ã Â§ÂÃ Â¦Â­Ã Â¦Â¾Ã Â¦Â° Ã Â¦Â¥Ã Â§â€¡Ã Â¦â€¢Ã Â§â€¡ Ã Â¦â€¦Ã Â¦Â°Ã Â§ÂÃ Â¦Â¡Ã Â¦Â¾Ã Â¦Â°Ã Â¦Å¸Ã Â¦Â¿ Ã Â¦Â¸Ã Â¦Â Ã Â¦Â¿Ã Â¦â€¢Ã Â¦Â­Ã Â¦Â¾Ã Â¦Â¬Ã Â§â€¡ Ã Â¦Â¨Ã Â¦Â¿Ã Â¦Â¶Ã Â§ÂÃ Â¦Å¡Ã Â¦Â¿Ã Â¦Â¤ Ã Â¦â€¢Ã Â¦Â°Ã Â¦Â¾ Ã Â¦Â¯Ã Â¦Â¾Ã Â¦Â¯Ã Â¦Â¼Ã Â¦Â¨Ã Â¦Â¿Ã Â¥Â¤"
+          ? "সার্ভার থেকে অর্ডারটি সঠিকভাবে নিশ্চিত করা যায়নি।"
           : "The server did not return a valid order confirmation."
       );
     }
@@ -2190,7 +2190,7 @@ const handleProductImageSettled = useCallback((productId) => {
     ) {
       setAccountMessage(
         lang === "bn"
-          ? "Ã Â¦Â¸Ã Â¦Â¬ Ã Â¦ÂªÃ Â§ÂÃ Â¦Â°Ã Â¦Â¯Ã Â¦Â¼Ã Â§â€¹Ã Â¦Å“Ã Â¦Â¨Ã Â§â‚¬Ã Â¦Â¯Ã Â¦Â¼ Ã Â¦Â¤Ã Â¦Â¥Ã Â§ÂÃ Â¦Â¯ Ã Â¦ÂªÃ Â§â€šÃ Â¦Â°Ã Â¦Â£ Ã Â¦â€¢Ã Â¦Â°Ã Â§ÂÃ Â¦Â¨Ã Â¥Â¤"
+          ? "সব প্রয়োজনীয় তথ্য পূরণ করুন।"
           : "Please fill in all required fields."
       );
       return;
@@ -2215,7 +2215,7 @@ const handleProductImageSettled = useCallback((productId) => {
         setAccountMessage(
           data.message ||
             (lang === "bn"
-              ? "Ã Â¦â€¡Ã Â¦Â®Ã Â§â€¡Ã Â¦â€¡Ã Â¦Â²Ã Â§â€¡ Ã Â¦ÂªÃ Â¦Â¾Ã Â¦Â Ã Â¦Â¾Ã Â¦Â¨Ã Â§â€¹ OTP Ã Â¦Â¦Ã Â¦Â¿Ã Â¦Â¯Ã Â¦Â¼Ã Â§â€¡ Ã Â¦Â¯Ã Â¦Â¾Ã Â¦Å¡Ã Â¦Â¾Ã Â¦â€¡ Ã Â¦â€¢Ã Â¦Â°Ã Â§ÂÃ Â¦Â¨Ã Â¥Â¤"
+              ? "ইমেইলে পাঠানো OTP দিয়ে যাচাই করুন।"
               : "Check your email for the verification code.")
         );
       } else if (accountMode === "login") {
@@ -2233,7 +2233,7 @@ const handleProductImageSettled = useCallback((productId) => {
         setAccountMessage(
           data.message ||
             (lang === "bn"
-              ? "Ã Â¦â€¡Ã Â¦Â®Ã Â§â€¡Ã Â¦â€¡Ã Â¦Â²Ã Â§â€¡ Ã Â¦ÂªÃ Â¦Â¾Ã Â¦Â Ã Â¦Â¾Ã Â¦Â¨Ã Â§â€¹ OTP Ã Â¦Â¦Ã Â¦Â¿Ã Â¦Â¯Ã Â¦Â¼Ã Â§â€¡ Ã Â¦Â²Ã Â¦â€”Ã Â¦â€¡Ã Â¦Â¨ Ã Â¦Â¸Ã Â¦Â®Ã Â§ÂÃ Â¦ÂªÃ Â¦Â¨Ã Â§ÂÃ Â¦Â¨ Ã Â¦â€¢Ã Â¦Â°Ã Â§ÂÃ Â¦Â¨Ã Â¥Â¤"
+              ? "ইমেইলে পাঠানো OTP দিয়ে লগইন সম্পন্ন করুন।"
               : "Check your email for the login code.")
         );
       }
@@ -2267,7 +2267,7 @@ const handleProductImageSettled = useCallback((productId) => {
         setAccountMessage(
           data.message ||
             (lang === "bn"
-              ? "Ã Â¦â€¡Ã Â¦Â®Ã Â§â€¡Ã Â¦â€¡Ã Â¦Â² Ã Â¦Â¯Ã Â¦Â¾Ã Â¦Å¡Ã Â¦Â¾Ã Â¦â€¡ Ã Â¦Â¸Ã Â¦Â®Ã Â§ÂÃ Â¦ÂªÃ Â¦Â¨Ã Â§ÂÃ Â¦Â¨ Ã Â¦Â¹Ã Â¦Â¯Ã Â¦Â¼Ã Â§â€¡Ã Â¦â€ºÃ Â§â€¡Ã Â¥Â¤ Ã Â¦ÂÃ Â¦â€“Ã Â¦Â¨ Ã Â¦Â²Ã Â¦â€”Ã Â¦â€¡Ã Â¦Â¨ Ã Â¦â€¢Ã Â¦Â°Ã Â§ÂÃ Â¦Â¨Ã Â¥Â¤"
+              ? "ইমেইল যাচাই সম্পন্ন হয়েছে। এখন লগইন করুন।"
               : "Email verified. You can now log in.")
         );
       } else if (accountMode === "verify-login") {
@@ -2309,7 +2309,7 @@ const handleProductImageSettled = useCallback((productId) => {
 
         showNotice(
           data.message ||
-            (lang === "bn" ? "Ã Â¦Â²Ã Â¦â€”Ã Â¦â€¡Ã Â¦Â¨ Ã Â¦Â¸Ã Â¦Â«Ã Â¦Â² Ã Â¦Â¹Ã Â¦Â¯Ã Â¦Â¼Ã Â§â€¡Ã Â¦â€ºÃ Â§â€¡Ã Â¥Â¤" : "Login successful.")
+            (lang === "bn" ? "লগইন সফল হয়েছে।" : "Login successful.")
         );
       }
     } catch (error) {
@@ -2339,7 +2339,7 @@ const handleProductImageSettled = useCallback((productId) => {
       setAccountMessage(
         data.message ||
           (lang === "bn"
-            ? "Ã Â¦Â¯Ã Â§â€¹Ã Â¦â€”Ã Â§ÂÃ Â¦Â¯ Ã Â¦â€¦Ã Â§ÂÃ Â¦Â¯Ã Â¦Â¾Ã Â¦â€¢Ã Â¦Â¾Ã Â¦â€°Ã Â¦Â¨Ã Â§ÂÃ Â¦Å¸ Ã Â¦Â¥Ã Â¦Â¾Ã Â¦â€¢Ã Â¦Â²Ã Â§â€¡ Ã Â¦â€¡Ã Â¦Â®Ã Â§â€¡Ã Â¦â€¡Ã Â¦Â²Ã Â§â€¡ OTP Ã Â¦ÂªÃ Â¦Â¾Ã Â¦Â Ã Â¦Â¾Ã Â¦Â¨Ã Â§â€¹ Ã Â¦Â¹Ã Â¦Â¬Ã Â§â€¡Ã Â¥Â¤"
+            ? "যোগ্য অ্যাকাউন্ট থাকলে ইমেইলে OTP পাঠানো হবে।"
             : "If an eligible account exists, a reset code will be sent.")
       );
     } catch (error) {
@@ -2374,7 +2374,7 @@ const handleProductImageSettled = useCallback((productId) => {
       setAccountMessage(
         data.message ||
           (lang === "bn"
-            ? "Ã Â¦Â¯Ã Â§â€¹Ã Â¦â€”Ã Â§ÂÃ Â¦Â¯ Ã Â¦â€¦Ã Â§ÂÃ Â¦Â¯Ã Â¦Â¾Ã Â¦â€¢Ã Â¦Â¾Ã Â¦â€°Ã Â¦Â¨Ã Â§ÂÃ Â¦Å¸ Ã Â¦Â¥Ã Â¦Â¾Ã Â¦â€¢Ã Â¦Â²Ã Â§â€¡ Ã Â¦Â¨Ã Â¦Â¤Ã Â§ÂÃ Â¦Â¨ OTP Ã Â¦ÂªÃ Â¦Â¾Ã Â¦Â Ã Â¦Â¾Ã Â¦Â¨Ã Â§â€¹ Ã Â¦Â¹Ã Â¦Â¬Ã Â§â€¡Ã Â¥Â¤"
+            ? "যোগ্য অ্যাকাউন্ট থাকলে নতুন OTP পাঠানো হবে।"
             : "If eligible, a new OTP will be sent.")
       );
 
@@ -2396,7 +2396,7 @@ const handleProductImageSettled = useCallback((productId) => {
     if (accountNewPassword.length < 8 || accountNewPassword.length > 72) {
       setAccountMessage(
         lang === "bn"
-          ? "Ã Â¦ÂªÃ Â¦Â¾Ã Â¦Â¸Ã Â¦â€œÃ Â¦Â¯Ã Â¦Â¼Ã Â¦Â¾Ã Â¦Â°Ã Â§ÂÃ Â¦Â¡ Ã Â§Â® Ã Â¦Â¥Ã Â§â€¡Ã Â¦â€¢Ã Â§â€¡ Ã Â§Â­Ã Â§Â¨ Ã Â¦â€¦Ã Â¦â€¢Ã Â§ÂÃ Â¦Â·Ã Â¦Â°Ã Â§â€¡Ã Â¦Â° Ã Â¦Â®Ã Â¦Â§Ã Â§ÂÃ Â¦Â¯Ã Â§â€¡ Ã Â¦Â¹Ã Â¦Â¤Ã Â§â€¡ Ã Â¦Â¹Ã Â¦Â¬Ã Â§â€¡Ã Â¥Â¤"
+          ? "পাসওয়ার্ড ৮ থেকে ৭২ অক্ষরের মধ্যে হতে হবে।"
           : "Password must be between 8 and 72 characters."
       );
       return;
@@ -2419,7 +2419,7 @@ const handleProductImageSettled = useCallback((productId) => {
       setAccountMessage(
         data.message ||
           (lang === "bn"
-            ? "Ã Â¦ÂªÃ Â¦Â¾Ã Â¦Â¸Ã Â¦â€œÃ Â¦Â¯Ã Â¦Â¼Ã Â¦Â¾Ã Â¦Â°Ã Â§ÂÃ Â¦Â¡ Ã Â¦ÂªÃ Â¦Â°Ã Â¦Â¿Ã Â¦Â¬Ã Â¦Â°Ã Â§ÂÃ Â¦Â¤Ã Â¦Â¨ Ã Â¦Â¹Ã Â¦Â¯Ã Â¦Â¼Ã Â§â€¡Ã Â¦â€ºÃ Â§â€¡Ã Â¥Â¤ Ã Â¦ÂÃ Â¦â€“Ã Â¦Â¨ Ã Â¦Â²Ã Â¦â€”Ã Â¦â€¡Ã Â¦Â¨ Ã Â¦â€¢Ã Â¦Â°Ã Â§ÂÃ Â¦Â¨Ã Â¥Â¤"
+            ? "পাসওয়ার্ড পরিবর্তন হয়েছে। এখন লগইন করুন।"
             : "Password reset successful. Please log in.")
       );
     } catch (error) {
@@ -2483,7 +2483,7 @@ const handleProductImageSettled = useCallback((productId) => {
     if (routePath !== "/admin") return <NotFoundPage websiteName={websiteName} />;
 
     return (
-      <Suspense fallback={<div className="pb-route-loading" role="status">Loading dashboardÃ¢â‚¬Â¦</div>}>
+      <Suspense fallback={<div className="pb-route-loading" role="status">Loading dashboard…</div>}>
         <>
           <RoleGuard allowedRoles={["admin"]}>
             <AdminDashboard
@@ -2518,7 +2518,7 @@ const handleProductImageSettled = useCallback((productId) => {
     if (routePath !== "/moderator") return <NotFoundPage websiteName={websiteName} />;
 
     return (
-      <Suspense fallback={<div className="pb-route-loading" role="status">Loading dashboardÃ¢â‚¬Â¦</div>}>
+      <Suspense fallback={<div className="pb-route-loading" role="status">Loading dashboard…</div>}>
         <>
           <RoleGuard allowedRoles={["moderator"]}>
             <ModeratorDashboard
@@ -2558,23 +2558,23 @@ const handleProductImageSettled = useCallback((productId) => {
       {productsError && (
         <div role="alert" className="toast-notice">
           {lang === "bn"
-            ? "Ã Â¦ÂªÃ Â§ÂÃ Â¦Â°Ã Â§â€¹Ã Â¦Â¡Ã Â¦Â¾Ã Â¦â€¢Ã Â§ÂÃ Â¦Å¸ Ã Â¦Â²Ã Â§â€¹Ã Â¦Â¡ Ã Â¦â€¢Ã Â¦Â°Ã Â¦Â¾ Ã Â¦Â¯Ã Â¦Â¾Ã Â¦Â¯Ã Â¦Â¼Ã Â¦Â¨Ã Â¦Â¿Ã Â¥Â¤ Backend Ã Â¦Å¡Ã Â¦Â¾Ã Â¦Â²Ã Â§Â Ã Â¦â€ Ã Â¦â€ºÃ Â§â€¡ Ã Â¦â€¢Ã Â¦Â¿ Ã Â¦Â¨Ã Â¦Â¾ Ã Â¦Â¦Ã Â§â€¡Ã Â¦â€“Ã Â§ÂÃ Â¦Â¨Ã Â¥Â¤"
+            ? "প্রোডাক্ট লোড করা যায়নি। Backend চালু আছে কি না দেখুন।"
             : "Could not load products. Check whether the backend is running."}{" "}
           <button type="button" onClick={() => window.location.reload()}>
-            {lang === "bn" ? "Ã Â¦â€ Ã Â¦Â¬Ã Â¦Â¾Ã Â¦Â° Ã Â¦Å¡Ã Â§â€¡Ã Â¦Â·Ã Â§ÂÃ Â¦Å¸Ã Â¦Â¾ Ã Â¦â€¢Ã Â¦Â°Ã Â§ÂÃ Â¦Â¨" : "Retry"}
+            {lang === "bn" ? "আবার চেষ্টা করুন" : "Retry"}
           </button>
         </div>
       )}
 
       {!productsLoaded && !productsError && (
         <div className="toast-notice" role="status">
-          {lang === "bn" ? "Ã Â¦ÂªÃ Â§ÂÃ Â¦Â°Ã Â§â€¹Ã Â¦Â¡Ã Â¦Â¾Ã Â¦â€¢Ã Â§ÂÃ Â¦Å¸ Ã Â¦Â²Ã Â§â€¹Ã Â¦Â¡ Ã Â¦Â¹Ã Â¦Å¡Ã Â§ÂÃ Â¦â€ºÃ Â§â€¡..." : "Loading products..."}
+          {lang === "bn" ? "প্রোডাক্ট লোড হচ্ছে..." : "Loading products..."}
         </div>
       )}
 
       {productsLoaded && productsRefreshing && (
         <div className="toast-notice" role="status">
-          {lang === "bn" ? "Ã Â¦ÂªÃ Â§ÂÃ Â¦Â°Ã Â§â€¹Ã Â¦Â¡Ã Â¦Â¾Ã Â¦â€¢Ã Â§ÂÃ Â¦Å¸ Ã Â¦Â²Ã Â§â€¹Ã Â¦Â¡ Ã Â¦Â¹Ã Â¦Å¡Ã Â§ÂÃ Â¦â€ºÃ Â§â€¡..." : "Loading products..."}
+          {lang === "bn" ? "প্রোডাক্ট লোড হচ্ছে..." : "Loading products..."}
         </div>
       )}
 
@@ -2658,7 +2658,7 @@ const handleProductImageSettled = useCallback((productId) => {
 
 
       <main className={showCatalogPage ? "catalog-route-main" : ""}>
-        <Suspense fallback={<div className="pb-route-loading" role="status">Loading pageÃ¢â‚¬Â¦</div>}>
+        <Suspense fallback={<div className="pb-route-loading" role="status">Loading page…</div>}>
         {routePath === "/apply-moderator" ? (
           <ModeratorApplicationPage lang={lang} websiteName={websiteName} />
         ) : routePath === "/contact" ? (

@@ -68,7 +68,7 @@ export default function HomePage({
     <TrustStrip lang={lang} />
     <section className="section products-section" id="projects">
       <div className="section-heading">
-        <div><span className="section-kicker">{t.catalog} Â· {products.length} {t.results}</span><h2>{t.productsTitle}</h2></div>
+        <div><span className="section-kicker">{t.catalog} · {products.length} {t.results}</span><h2>{t.productsTitle}</h2></div>
         {isAdmin && (
           <div className="pb-product-admin-actions">
             <button
@@ -76,7 +76,7 @@ export default function HomePage({
               className="pb-storefront-add"
               onClick={onAddProduct}
             >
-              ï¼‹ Add Product
+              ＋ Add Product
             </button>
 
             <button
@@ -84,7 +84,7 @@ export default function HomePage({
               className="pb-storefront-import"
               onClick={onImportProducts}
             >
-              â‡§ Import Products
+              ⇧ Import Products
             </button>
           </div>
         )}

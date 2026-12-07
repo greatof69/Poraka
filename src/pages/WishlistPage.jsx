@@ -15,7 +15,7 @@ export default function WishlistPage({
   isAdmin = false,
   isModerator = false,
 }) {
-  // Admin à¦“ Moderator Wishlist à¦¬à§à¦¯à¦¬à¦¹à¦¾à¦° à¦•à¦°à¦¤à§‡ à¦ªà¦¾à¦°à¦¬à§‡ à¦¨à¦¾à¥¤
+  // Admin ও Moderator Wishlist ব্যবহার করতে পারবে না।
   const canUseWishlist = !isAdmin && !isModerator;
 
   if (!canUseWishlist) {
@@ -25,12 +25,12 @@ export default function WishlistPage({
           <Heart size={48} />
           <h2>
             {lang === "bn"
-              ? "à¦‰à¦‡à¦¶à¦²à¦¿à¦¸à§à¦Ÿ à¦¬à§à¦¯à¦¬à¦¹à¦¾à¦° à¦•à¦°à¦¾ à¦¯à¦¾à¦¬à§‡ à¦¨à¦¾"
+              ? "উইশলিস্ট ব্যবহার করা যাবে না"
               : "Wishlist unavailable"}
           </h2>
           <p>
             {lang === "bn"
-              ? "à¦à¦‡ à¦…à§à¦¯à¦¾à¦•à¦¾à¦‰à¦¨à§à¦Ÿà§‡ à¦‰à¦‡à¦¶à¦²à¦¿à¦¸à§à¦Ÿ à¦¬à§à¦¯à¦¬à¦¹à¦¾à¦°à§‡à¦° à¦…à¦¨à§à¦®à¦¤à¦¿ à¦¨à§‡à¦‡à¥¤"
+              ? "এই অ্যাকাউন্টে উইশলিস্ট ব্যবহারের অনুমতি নেই।"
               : "Wishlist is not available for this account."}
           </p>
           <button
@@ -38,7 +38,7 @@ export default function WishlistPage({
             className="button button-primary"
             onClick={onBack}
           >
-            {lang === "bn" ? "à¦ªà¦£à§à¦¯à§‡ à¦«à¦¿à¦°à§‡ à¦¯à¦¾à¦¨" : "Back to products"}
+            {lang === "bn" ? "পণ্যে ফিরে যান" : "Back to products"}
           </button>
         </div>
       </section>
@@ -70,7 +70,7 @@ export default function WishlistPage({
           onClick={onBack}
         >
           <ArrowLeft size={16} />
-          {lang === "bn" ? "à¦«à¦¿à¦°à§‡ à¦¯à¦¾à¦¨" : "Back"}
+          {lang === "bn" ? "ফিরে যান" : "Back"}
         </button>
 
         <div className="wishlist-title-row">
@@ -78,11 +78,11 @@ export default function WishlistPage({
             <span className="section-kicker">PREBOTIX / WISHLIST</span>
             <h1>
               <Heart size={25} />
-              {lang === "bn" ? "à¦†à¦®à¦¾à¦° à¦‰à¦‡à¦¶à¦²à¦¿à¦¸à§à¦Ÿ" : "My Wishlist"}
+              {lang === "bn" ? "আমার উইশলিস্ট" : "My Wishlist"}
             </h1>
             <p>
               {lang === "bn"
-                ? `à¦†à¦ªà¦¨à¦¾à¦° à¦ªà¦›à¦¨à§à¦¦à§‡à¦° à¦ªà¦£à§à¦¯ ${favorites.length}à¦Ÿà¦¿`
+                ? `আপনার পছন্দের পণ্য ${favorites.length}টি`
                 : `${favorites.length} favorite product${favorites.length === 1 ? "" : "s"}`}
             </p>
           </div>
@@ -94,12 +94,12 @@ export default function WishlistPage({
           <Heart size={48} />
           <h2>
             {lang === "bn"
-              ? "à¦†à¦ªà¦¨à¦¾à¦° à¦‰à¦‡à¦¶à¦²à¦¿à¦¸à§à¦Ÿ à¦–à¦¾à¦²à¦¿"
+              ? "আপনার উইশলিস্ট খালি"
               : "Your wishlist is empty"}
           </h2>
           <p>
             {lang === "bn"
-              ? "à¦ªà¦›à¦¨à§à¦¦à§‡à¦° à¦ªà¦£à§à¦¯à§‡à¦° à¦¹à¦¾à¦°à§à¦Ÿ à¦†à¦‡à¦•à¦¨à§‡ à¦•à§à¦²à¦¿à¦• à¦•à¦°à§‡ à¦à¦–à¦¾à¦¨à§‡ à¦¸à¦‚à¦°à¦•à§à¦·à¦£ à¦•à¦°à§à¦¨à¥¤"
+              ? "পছন্দের পণ্যের হার্ট আইকনে ক্লিক করে এখানে সংরক্ষণ করুন।"
               : "Tap the heart on any product to save it here."}
           </p>
           <button
@@ -107,7 +107,7 @@ export default function WishlistPage({
             className="button button-primary"
             onClick={onBack}
           >
-            {lang === "bn" ? "à¦ªà¦£à§à¦¯ à¦¦à§‡à¦–à§à¦¨" : "Explore products"}
+            {lang === "bn" ? "পণ্য দেখুন" : "Explore products"}
           </button>
         </div>
       ) : (

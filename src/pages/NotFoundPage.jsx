@@ -48,7 +48,7 @@ export default function NotFoundPage({ websiteName = "PreBotix" }) {
         <h1>Page not found</h1>
 
         <p>
-          The page youâ€™re looking for doesnâ€™t exist or may have moved.
+          The page you’re looking for doesn’t exist or may have moved.
         </p>
 
         <Link
